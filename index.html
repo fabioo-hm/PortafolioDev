@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fabio Andrés Hernandez | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070f;
+            --bg2: #0c0f1e;
+            --bg3: #111428;
+            --accent: #4f6ef7;
+            --accent2: #7c3aed;
+            --glow: rgba(79, 110, 247, 0.18);
+            --text: #e8ecff;
+            --muted: #7b85b0;
+            --border: rgba(79, 110, 247, 0.2);
+            --card: rgba(17, 20, 40, 0.8);
+            --green: #22d3a0;
+            --yellow: #f5c542;
+            --orange: #f97316;
+            --red: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* GRID BG */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(79, 110, 247, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 110, 247, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 60px;
+            background: rgba(5, 7, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            transition: opacity 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.85 !important;
+            color: #fff !important;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 60px 80px;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 110, 247, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-glow2 {
+            position: absolute;
+            bottom: 10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 680px;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .hero-name {
+            font-size: clamp(44px, 6vw, 72px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+        }
+
+        .hero-name span {
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .hero-sub strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hero-bio {
+            font-size: 17px;
+            color: #8d96c0;
+            line-height: 1.7;
+            max-width: 540px;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 13px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 30px rgba(79, 110, 247, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(79, 110, 247, 0.4);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 13px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .stat-num span {
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 4px;
+        }
+
+        .hero-avatar-wrap {
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .avatar-outer {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--bg3);
+            animation: rotate 8s linear infinite reverse;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* SECTION GENERAL */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 60px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .section-tag::before {
+            content: '//';
+            color: var(--muted);
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .section-desc {
+            font-size: 17px;
+            color: var(--muted);
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 60px;
+        }
+
+        /* SKILLS */
+        #skills {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px var(--glow);
+        }
+
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .skill-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skill-info p {
+            font-size: 12px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+        }
+
+        .skill-bar {
+            margin-top: 8px;
+            height: 3px;
+            background: var(--bg3);
+            border-radius: 2px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 1s ease;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .proj-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 16px 50px var(--glow);
+        }
+
+        .proj-header {
+            padding: 28px 28px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .proj-emoji {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .proj-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .proj-link {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 16px;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .proj-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--glow);
+        }
+
+        .proj-body {
+            padding: 20px 28px;
+            flex: 1;
+        }
+
+        .proj-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .proj-desc {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .proj-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .proj-features li {
+            font-size: 13px;
+            color: #9098c0;
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .proj-features li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 11px;
+        }
+
+        .proj-footer {
+            padding: 16px 28px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border);
+        }
+
+        .proj-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .tag-html {
+            background: rgba(249, 115, 22, 0.15);
+            color: #f97316;
+            border: 1px solid rgba(249, 115, 22, 0.25);
+        }
+
+        .tag-css {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .tag-js {
+            background: rgba(245, 197, 66, 0.12);
+            color: #f5c542;
+            border: 1px solid rgba(245, 197, 66, 0.2);
+        }
+
+        .tag-py {
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .tag-json {
+            background: rgba(34, 211, 160, 0.12);
+            color: #22d3a0;
+            border: 1px solid rgba(34, 211, 160, 0.2);
+        }
+
+        .proj-star {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--yellow);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .about-text p strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .info-item {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .info-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .about-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .tech-stack-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .tech-stack-card h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .tech-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tech-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg3);
+            color: var(--text);
+            transition: border-color 0.2s;
+        }
+
+        .tech-pill:hover {
+            border-color: var(--accent);
+        }
+
+        /* CONTACT */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px 28px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            min-width: 170px;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--glow);
+        }
+
+        .contact-card .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            position: relative;
+            z-index: 1;
+            padding: 32px 60px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        footer p span {
+            color: var(--accent);
+        }
+
+        /* DIVIDER */
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+            margin-bottom: 40px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 24px 60px;
+            }
+
+            .hero-avatar-wrap {
+                display: none;
+            }
+
+            section {
+                padding: 70px 24px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            footer {
+                padding: 24px;
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">fabioo-hm.dev</div>
+        <ul class="nav-links">
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Proyectos</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#contact" class="nav-cta">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    Contacto
+                </a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="hero-glow2"></div>
+
+        <div class="hero-content">
+            <div class="hero-eyebrow">Disponible para proyectos · Bucaramanga, Colombia</div>
+            <h1 class="hero-name">
+                <span>Fabio Andrés</span><br>
+                Hernandez M.
+            </h1>
+            <p class="hero-sub">Desarrollador <strong>FullStack</strong> en formación</p>
+            <p class="hero-bio">
+                Apasionado por la tecnología, la automatización y los proyectos con impacto real.
+                Construyo interfaces web y soluciones en Python, siempre buscando aprender y crecer como desarrollador.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Ver proyectos
+                </a>
+                <a href="https://github.com/fabioo-hm" target="_blank" class="btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">40<span>+</span></div>
+                    <div class="stat-label">repositorios</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">6<span>+</span></div>
+                    <div class="stat-label">proyectos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">3<span>+</span></div>
+                    <div class="stat-label">tecnologías</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-avatar-wrap">
+            <div class="avatar-outer">
+                <div class="avatar-inner">
+                    <img src="https://avatars.githubusercontent.com/u/194815533?v=4" alt="Fabio Hernandez"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:80px;font-weight:800;color:#4f6ef7\'>FH</div>'" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-tag">habilidades</div>
+        <h2 class="section-title">Stack tecnológico</h2>
+        <p class="section-desc">Herramientas y lenguajes con los que construyo proyectos del mundo real.</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(249,115,22,0.12)">🌐</div>
+                <div class="skill-info">
+                    <h3>HTML5</h3>
+                    <p>Marcado semántico</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:85%;background:#f97316"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(59,130,246,0.12)">🎨</div>
+                <div class="skill-info">
+                    <h3>CSS3</h3>
+                    <p>Estilos y diseño responsivo</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:80%;background:#60a5fa"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(245,197,66,0.12)">⚡</div>
+                <div class="skill-info">
+                    <h3>JavaScript</h3>
+                    <p>Vanilla JS, DOM, eventos</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:72%;background:#f5c542"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(124,58,237,0.12)">🐍</div>
+                <div class="skill-info">
+                    <h3>Python</h3>
+                    <p>Scripts, JSON, módulos</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:75%;background:#a78bfa"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(239,68,68,0.12)">🔀</div>
+                <div class="skill-info">
+                    <h3>Git & GitHub</h3>
+                    <p>Control de versiones</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:70%;background:#ef4444"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(34,211,160,0.12)">🐧</div>
+                <div class="skill-info">
+                    <h3>Linux</h3>
+                    <p>Entorno de desarrollo</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:65%;background:#22d3a0"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(234,92,0,0.12)">☕</div>
+                <div class="skill-info">
+                    <h3>Java</h3>
+                    <p>POO, lógica de negocio</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:65%;background:#ea5c00"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(104,33,122,0.15)">🔷</div>
+                <div class="skill-info">
+                    <h3>C#</h3>
+                    <p>POO, .NET ecosystem</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:60%;background:#68217a"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(0,120,215,0.12)">🗃️</div>
+                <div class="skill-info">
+                    <h3>Entity Framework</h3>
+                    <p>ORM para .NET</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:55%;background:#0078d7"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(97,218,251,0.1)">⚛️</div>
+                <div class="skill-info">
+                    <h3>React</h3>
+                    <p>Componentes, estado, UI</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:58%;background:#61dafb"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon" style="background:rgba(245,197,66,0.1)">🗄️</div>
+                <div class="skill-info">
+                    <h3>SQL</h3>
+                    <p>PostgreSQL, MySQL</p>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" style="width:63%;background:#f5c542"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-tag">portafolio</div>
+        <h2 class="section-title">Proyectos destacados</h2>
+        <p class="section-desc">Proyectos reales construidos con dedicación y ganas de aprender.</p>
+        <div class="divider"></div>
+
+        <div class="projects-grid">
+
+            <!-- Ecommerce -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(249,115,22,0.12)">🛍️</div>
+                    <div class="proj-links">
+                        <a href="https://appecommercefabio.netlify.app/" target="_blank" class="proj-link"
+                            title="Demo en vivo">↗</a>
+                        <a href="https://github.com/fabioo-hm/AppEcommerceProyecto-FabioHernandez" target="_blank"
+                            class="proj-link" title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">Fashion eCommerce App</div>
+                    <div class="proj-desc">Aplicación de tienda de moda con interfaz moderna y responsiva, pensada para
+                        una experiencia fluida en móvil y escritorio.</div>
+                    <ul class="proj-features">
+                        <li>Página principal con catálogo de productos</li>
+                        <li>Páginas individuales por producto con precio y descripción</li>
+                        <li>Checkout con desglose de envío y pago</li>
+                        <li>Menú hamburguesa y botones de cantidad interactivos</li>
+                        <li>Confirmación de pago con SweetAlert2</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-css">CSS</span>
+                        <span class="tag tag-js">JS</span>
+                    </div>
+                    <div class="proj-star">
+                        <span>🌐 Live</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Arena -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(245,197,66,0.1)">⚔️</div>
+                    <div class="proj-links">
+                        <a href="https://github.com/fabioo-hm/HeroArenaJS" target="_blank" class="proj-link"
+                            title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">Hero Arena JS</div>
+                    <div class="proj-desc">App web donde héroes de Marvel y DC se enfrentan en épicas batallas. Incluye
+                        tres modos de juego y efectos visuales con GIFs animados.</div>
+                    <ul class="proj-features">
+                        <li>Modos PvP, PvC y CvC de batalla</li>
+                        <li>Galería visual de héroes Marvel y DC</li>
+                        <li>GIFs animados por ataque</li>
+                        <li>Registro completo de batalla con ganador</li>
+                        <li>Datos de héroes con JSON Server</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-js">JS</span>
+                        <span class="tag tag-css">CSS</span>
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-json">JSON</span>
+                    </div>
+                    <div class="proj-star">⭐ 1</div>
+                </div>
+            </div>
+
+            <!-- Music Manager -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(124,58,237,0.12)">🎵</div>
+                    <div class="proj-links">
+                        <a href="https://github.com/fabioo-hm/Music-Manager" target="_blank" class="proj-link"
+                            title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">Music Manager</div>
+                    <div class="proj-desc">Biblioteca musical en Python con gestión de perfiles, playlists y canciones.
+                        Persistencia de datos con JSON y estructura modular limpia.</div>
+                    <ul class="proj-features">
+                        <li>Manejo de perfiles de usuario</li>
+                        <li>Crear, ver y eliminar playlists</li>
+                        <li>Agregar y eliminar canciones por playlist</li>
+                        <li>Búsqueda por título de canción</li>
+                        <li>Tablas con tabulate, datos en JSON</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-py">Python</span>
+                        <span class="tag tag-json">JSON</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HTML Colombia -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(245,197,66,0.1)">🇨🇴</div>
+                    <div class="proj-links">
+                        <a href="https://github.com/fabioo-hm/HTML-Colombia" target="_blank" class="proj-link"
+                            title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">HTML Colombia</div>
+                    <div class="proj-desc">Sitio web informativo sobre Colombia construido con HTML5 y CSS3. Diseño
+                        estructurado con secciones de cultura, geografía y más.</div>
+                    <ul class="proj-features">
+                        <li>Estructura semántica con HTML5</li>
+                        <li>Diseño con CSS responsivo</li>
+                        <li>Múltiples secciones de contenido</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-css">CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conoce Medellín -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(34,211,160,0.1)">🏙️</div>
+                    <div class="proj-links">
+                        <a href="https://github.com/fabioo-hm/ConoceMedellinconFercho" target="_blank" class="proj-link"
+                            title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">Conoce Medellín</div>
+                    <div class="proj-desc">Guía web interactiva para explorar Medellín, sus lugares, cultura y
+                        atractivos turísticos. Diseño visual atractivo con HTML y CSS.</div>
+                    <ul class="proj-features">
+                        <li>Guía de lugares turísticos de Medellín</li>
+                        <li>Diseño visual con HTML y CSS</li>
+                        <li>Navegación clara y atractiva</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-html">HTML</span>
+                        <span class="tag tag-css">CSS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linktree Enter Tecnología -->
+            <div class="proj-card">
+                <div class="proj-header">
+                    <div class="proj-emoji" style="background:rgba(34,211,160,0.1)">🔗</div>
+                    <div class="proj-links">
+                        <a href="https://github.com/fabioo-hm/entecnologia_linktree" target="_blank" class="proj-link"
+                            title="Ver código">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-name">Linktree — EnTecnología</div>
+                    <div class="proj-desc">Página de bio personalizada estilo Linktree para el canal EnTecnología, con
+                        fondo animado en GIF y acceso centralizado a todas las redes.</div>
+                    <ul class="proj-features">
+                        <li>Fondo animado con GIF personalizado</li>
+                        <li>Logo e imagen de perfil del canal</li>
+                        <li>Links centralizados a todas las redes del canal</li>
+                        <li>Construida en HTML puro, sin frameworks</li>
+                    </ul>
+                </div>
+                <div class="proj-footer">
+                    <div class="proj-tags">
+                        <span class="tag tag-html">HTML</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-tag">sobre mí</div>
+                <h2>Hola, soy Fabio 👋</h2>
+                <p>Soy un <strong>desarrollador en formación</strong> apasionado por la tecnología y la construcción de
+                    soluciones digitales con propósito real.</p>
+                <p>Me especializo en <strong>desarrollo web con HTML, CSS y JavaScript</strong>. Disfruto crear proyectos que mezclen funcionalidad,
+                    diseño y experiencia de usuario.</p>
+                <p>Actualmente sigo aprendiendo y creciendo, con 40+ repositorios en GitHub que reflejan mi camino como
+                    desarrollador.</p>
+                <div class="about-info">
+                    <div class="info-item">
+                        <div class="info-label">Ubicación</div>
+                        <div class="info-value">📍 Bucaramanga, Colombia</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Estado</div>
+                        <div class="info-value">🟢 Disponible</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">GitHub</div>
+                        <div class="info-value">@fabioo-hm</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Enfoque</div>
+                        <div class="info-value">FullStack / Frontend</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual">
+                <div class="tech-stack-card">
+                    <h4>// Frontend</h4>
+                    <div class="tech-row">
+                        <span class="tech-pill">🌐 HTML5</span>
+                        <span class="tech-pill">🎨 CSS3</span>
+                        <span class="tech-pill">⚡ JavaScript</span>
+                        <span class="tech-pill">⚛️ React</span>
+                    </div>
+                </div>
+                <div class="tech-stack-card">
+                    <h4>// Backend & Scripting</h4>
+                    <div class="tech-row">
+                        <span class="tech-pill">🐍 Python</span>
+                        <span class="tech-pill">☕ Java</span>
+                        <span class="tech-pill">🔷 C#</span>
+                        <span class="tech-pill">🗃️ Entity Framework</span>
+                    </div>
+                </div>
+                <div class="tech-stack-card">
+                    <h4>// Bases de datos & Herramientas</h4>
+                    <div class="tech-row">
+                        <span class="tech-pill">🗄️ PostgreSQL</span>
+                        <span class="tech-pill">🗄️ MySQL</span>
+                        <span class="tech-pill">🔀 Git</span>
+                        <span class="tech-pill">🐧 Linux</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background: var(--bg2); border-top: 1px solid var(--border);">
+        <div class="contact-inner">
+            <div class="section-tag" style="justify-content:center">contacto</div>
+            <h2 class="section-title">¡Hablemos! 🚀</h2>
+            <p class="section-desc" style="margin:0 auto">¿Tienes un proyecto, una idea o simplemente quieres conectar?
+                No dudes en escribirme.</p>
+            <div class="contact-links">
+                <a href="https://github.com/fabioo-hm" target="_blank" class="contact-card">
+                    <div class="icon" style="background:rgba(255,255,255,0.05)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                        </svg>
+                    </div>
+                    GitHub
+                </a>
+                <a href="mailto:fabixhernandez20@gmail.com" class="contact-card">
+                    <div class="icon" style="background:rgba(239,68,68,0.1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </div>
+                    Email
+                </a>
+                <a href="https://instagram.com/fabioo_hm" target="_blank" class="contact-card">
+                    <div class="icon" style="background:rgba(249,115,22,0.1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="0.7" fill="#f97316" />
+                        </svg>
+                    </div>
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <span>Fabio Andrés Hernandez Manrique</span> · fabioo-hm</p>
+        <p>Hecho con 💙 en Bucaramanga, Colombia</p>
+    </footer>
+
+</body>
+
+</html>
